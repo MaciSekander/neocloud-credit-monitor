@@ -1,0 +1,46 @@
+company,archetype,metric_id,value,score,basis,evidence,source_url
+CoreWeave,GPU cloud (public),UE1,62%,5,Disclosed,Q3 2026 adj. EBITDA $2.256B on $3.661B revenue,https://last10k.com/sec-filings/crwv/0001769628-26-000461.htm
+CoreWeave,GPU cloud (public),UE2,6%,2,Disclosed,Q3 2026 operating income $207M on $3.661B revenue,https://last10k.com/sec-filings/crwv/0001769628-26-000461.htm
+CoreWeave,GPU cloud (public),DQ1,~50% (est.),3,Estimate,Named contracts: Meta and Microsoft (IG) alongside OpenAI and Jane Street (unrated); share not disclosed,
+CoreWeave,GPU cloud (public),DQ2,~27% (est.),4,Estimate,Meta contracts (~$35B named) against $132.5B backlog at 30 Sep 2026,https://fourweekmba.com/ai-coreweave-tops-its-q3-guide-backlog-jumps-27-to-132-5b/
+CoreWeave,GPU cloud (public),DQ3,Take-or-pay,3,Disclosed,DDTL 4.0 secured on Meta take-or-pay contracts,https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-Landmark-8-5-Billion-Financing-Facility-Achieving-First-Investment-Grade-Rated-GPU-backed-Financing/default.aspx
+CoreWeave,GPU cloud (public),DQ4,Some software,3,Estimate,Platform and software layers on top of GPU leasing; inference revenue not broken out,
+CoreWeave,GPU cloud (public),EX1,~40%,3,Disclosed,1.7 GW active (Q3 2026) vs 4.2 GW contracted (Q2 2026 call),https://business-news-today.com/coreweave-revenue-surges-168-but-846m-interest-bill-threatens-ai-cloud-returns/
+CoreWeave,GPU cloud (public),FL1,Mostly Blackwell-era (est.),4,Estimate,Active power doubling to >1.7 GW in 2026 on GB200/GB300/B300 and now Vera Rubin; Ampere and Hopper still run alongside. Share by generation not disclosed,https://investors.coreweave.com/news/news-details/2026/CoreWeave-Delivers-NVIDIA-Vera-Rubin-NVL72-Performance-at-Production-Scale-Starting-With-Cognition/default.aspx
+CoreWeave,GPU cloud (public),CS1,2.7x,3,Disclosed,Q3 2026 adj. EBITDA $2.256B vs net interest $846M,https://last10k.com/sec-filings/crwv/0001769628-26-000461.htm
+Nebius,GPU cloud (public),UE1,53%,4,Disclosed,Q3 2026 AI cloud adj. EBITDA margin 53.2%,https://www.stocktitan.net/articles/nebius-q3-2026-earnings-revenue-arr-targets
+Nebius,GPU cloud (public),UE2,5%,2,Disclosed,Q3 2026 operating income $50.4M on $980.8M revenue,https://quartr.com/events/nebius-group-n-v-nbis-q3-2026_ozKEzbDt
+Nebius,GPU cloud (public),DQ1,~90% (est.),5,Estimate,Named contracts: Meta ($27B and $2.9B) and Microsoft ($17.4B),
+Nebius,GPU cloud (public),DQ2,~55% (est.),2,Estimate,Meta (~$30B named) is the largest counterparty,
+Nebius,GPU cloud (public),DQ3,Prepayments rising,4,Disclosed,"Customer prepayments fund a rising share of build costs (reported 50% to 60% in 2026), on top of take-or-pay contracts",https://w.media/?p=45333
+Nebius,GPU cloud (public),DQ4,Scaling inference,4,Disclosed,Token Factory managed inference approaching a multi-hundred-million-dollar run rate,https://www.zacks.com/stock/news/3029246/
+Nebius,GPU cloud (public),EX1,~20–25%,2,Disclosed,800 MW–1 GW connected targeted for end-2026 against >4 GW contracted; part of the Microsoft capacity slipped to Q2 2027 on power,https://unite.ai/nebius-deal-prepayments-exceed-capex-as-colocation-delays-shift-revenue
+Nebius,GPU cloud (public),FL1,Mostly 2026 builds (est.),4,Estimate,"Total assets rose from $12.4B (Dec 2025) to $38.7B (Sep 2026), so most of the fleet is Blackwell-era; mix not disclosed",https://finviz.com/news/421695/nebius-group-reports-571-revenue-growth-to-9808-million-in-third-quarter-of-2026
+Nebius,GPU cloud (public),CS1,2.0x,2,Disclosed,Adj. EBITDA / interest expense 2.0x in Q3 2026; interest expense $112.5M,https://sec-api.io/insights/nebius-financial-analysis
+IREN,GPU cloud (public),UE1,29%,2,Disclosed,Q1 FY27 adj. EBITDA $66M on $228M revenue (AI cloud segment gross margin 86%; ramping),https://quartr.com/events/iren-limited-iren-q1-2027_F97UH0n4
+IREN,GPU cloud (public),UE2,<0%,1,Disclosed,Adj. EBITDA $66M below D&A $148M; net loss $263M,https://quartr.com/events/iren-limited-iren-q1-2027_F97UH0n4
+IREN,GPU cloud (public),DQ1,~67%,4,Disclosed,About two-thirds of $20.3B backlog with investment-grade counterparties,https://finviz.com/news/417608/iren-reports-q1-fy27-results
+IREN,GPU cloud (public),DQ2,~48%,3,Disclosed,Microsoft $9.7B contract against $20.3B backlog,https://finviz.com/news/417608/iren-reports-q1-fy27-results
+IREN,GPU cloud (public),DQ3,90% prepay,5,Disclosed,New 5-year contract with customer prepaying 90% of GPU capex,https://finviz.com/news/417608/iren-reports-q1-fy27-results
+IREN,GPU cloud (public),DQ4,,1,Disclosed,AI cloud services and leases; no inference product disclosed,https://finviz.com/news/417608/iren-reports-q1-fy27-results
+IREN,GPU cloud (public),EX1,~25%,2,Disclosed,"Operating ARR $1B against a >$4B contracted ARR target, which slipped from year-end 2026 to Jan–Feb 2027",https://quartr.com/events/iren-limited-iren-q1-2027_F97UH0n4
+IREN,GPU cloud (public),FL1,Mostly GB300 (est.),4,Estimate,"Horizon 1 GB300 NVL72 for Microsoft; some H100s remain, recontracted at double prior pricing",https://finviz.com/news/417608/iren-reports-q1-fy27-results
+IREN,GPU cloud (public),CS1,Not yet sourced,3,Pending,Interest expense to be pulled from the 10-Q; neutral placeholder,
+Lambda,GPU cloud (private),UE1,Not disclosed,1,Not disclosed,Private; margins not published,
+Lambda,GPU cloud (private),UE2,Not disclosed,1,Not disclosed,Private; margins not published,
+Lambda,GPU cloud (private),DQ1,~25% (est.),2,Estimate,Backlog ~$50B of which $35B with Anthropic (unrated); Microsoft is IG,https://stocktwits.com/news-articles/markets/equity/nvidia-backed-cloud-computing-firm-lambda-looks-to-raise-4-b-in-final-round-ahead-of-ipo-report/cZDtgW7RBli
+Lambda,GPU cloud (private),DQ2,~70%,1,Disclosed,Anthropic $35B of ~$50B backlog,https://stocktwits.com/news-articles/markets/equity/nvidia-backed-cloud-computing-firm-lambda-looks-to-raise-4-b-in-final-round-ahead-of-ipo-report/cZDtgW7RBli
+Lambda,GPU cloud (private),DQ3,Termination right,1,Disclosed,Missed facility-lease deadline lets either side end the ~$34.9B Aug 2026 Anthropic agreement,https://fourweekmba.com/companies/lambda/
+Lambda,GPU cloud (private),DQ4,Some API,3,Estimate,Inference API and on-demand clusters alongside leasing,
+Lambda,GPU cloud (private),EX1,Missed delivery,1,Disclosed,Missed a facility-lease deadline under the Anthropic agreement,https://fourweekmba.com/companies/lambda/
+Lambda,GPU cloud (private),FL1,Mostly new builds (est.),4,Estimate,Backlog growth driven by Microsoft GB300 and Anthropic deployments; older on-demand fleet a small share. Mix not disclosed,https://fourweekmba.com/companies/lambda/
+Lambda,GPU cloud (private),CS1,Not disclosed,1,Not disclosed,Private; interest burden not published,
+Nscale,GPU cloud (private; IPO filed),UE1,Negative,1,Disclosed,H1 2026 cost of revenue $189.6M exceeded revenue of $140.6M,https://www.webull.com/news/15627483992572928
+Nscale,GPU cloud (private; IPO filed),UE2,<0%,1,Disclosed,Net loss $1.02B on $140.6M revenue in H1 2026,https://www.thestar.com.my/tech/tech-news/2026/09/19/ai-cloud-firm-nscale-reveals-revenue-surge-in-us-ipo-filing
+Nscale,GPU cloud (private; IPO filed),DQ1,~42%,2,Disclosed,Microsoft (IG) $43.8B of $103.4B contracted value; Anthropic $44.6B is unrated,https://cryptobriefing.com/nscale-contract-value-doubles-ipo-valuation/
+Nscale,GPU cloud (private; IPO filed),DQ2,~43%,3,Disclosed,Anthropic $44.6B of $103.4B contracted value; Anthropic + Microsoft ~85%,https://cryptobriefing.com/nscale-contract-value-doubles-ipo-valuation/
+Nscale,GPU cloud (private; IPO filed),DQ3,Termination right,1,Disclosed,Anthropic can end the Monarch contract if Nscale misses financing or on-schedule delivery,https://aiweekly.co/alerts/nscale-pushes-ipo-to-2027-as-monarch-build-needs-30b-capital
+Nscale,GPU cloud (private; IPO filed),DQ4,Some API,3,Disclosed,Serverless per-token inference platform alongside dedicated GPU clusters,https://sacra.com/research/nscale
+Nscale,GPU cloud (private; IPO filed),EX1,~11%,1,Disclosed,50000 active GPUs of 461000 planned; Monarch build paused pending financing,https://datacenterdynamics.com/en/news/nscale-brings-online-two-data-centers-and-25000-gpus-in-25-months
+Nscale,GPU cloud (private; IPO filed),FL1,GB300 and Vera Rubin,5,Disclosed,Contracted fleet is GB300 (Microsoft) and Vera Rubin (Monarch / Ward County),https://www.lightreading.com/ai-machine-learning/nscale-closes-approximately-3b-in-financing-for-ward-county-texas-and-madison-north-carolina-ai-deployments
+Nscale,GPU cloud (private; IPO filed),CS1,Negative EBITDA,1,Disclosed,Cost of revenue above revenue implies negative EBITDA before interest,https://www.webull.com/news/15627483992572928

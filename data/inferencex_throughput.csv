@@ -1,0 +1,9 @@
+key,date,gpu,model,precision,framework,input_len,output_len,tok_s_per_user,output_tok_s_per_gpu,source_url
+B200 DeepSeek-R1,2026-11-05,B200,DeepSeek-R1,fp8,dynamo-trt,8192,1024,50,168.76,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/23438524239/attempts/5
+H100 DeepSeek-R1,2026-11-05,H100,DeepSeek-R1,fp8,dynamo-trt,8192,1024,50,14.6,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/21790074782/attempts/2
+B200 Llama-3.3-70B,2025-10-29,B200,Llama-3.3-70B,fp8,vllm,8192,1024,50,484.62,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/18924487526/attempts/3
+H100 Llama-3.3-70B,2025-10-29,H100,Llama-3.3-70B,fp8,vllm,8192,1024,50,163.33,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/18924487526/attempts/3
+B200 gpt-oss-120b,2026-08-22,B200,gpt-oss-120b,fp4,vllm,8192,1024,50,4855.0,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/26696226421/attempts/1
+H100 gpt-oss-120b,2026-08-22,H100,gpt-oss-120b,fp4,vllm,8192,1024,50,988.11,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/25956497716/attempts/2
+B200 DeepSeek-V3,2026-11-05,B200,DeepSeek-V3,fp8,dynamo-trt,8192,1024,50,168.76,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/23438524239/attempts/5
+H100 DeepSeek-V3,2026-11-05,H100,DeepSeek-V3,fp8,dynamo-trt,8192,1024,50,14.6,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/21790074782/attempts/2

@@ -1,0 +1,9 @@
+date,source,reported,tokens_t_per_day,source_url
+2024-05-15,Google (all surfaces),9.7T tokens per month,0.32,https://www.theregister.com/ai-ml/2026/05/19/google-touts-tokenmaxxing-huge-capex-and-ai-agents-at-i/o/5242983
+2025-05-20,Google (all surfaces),480T tokens per month,16.0,https://www.theregister.com/ai-ml/2026/05/19/google-touts-tokenmaxxing-huge-capex-and-ai-agents-at-i/o/5242983
+2025-07-23,Google (all surfaces),980T tokens per month,32.67,https://www.tomtunguz.com/trillion-token-race/index.md
+2025-10-29,Google (all surfaces),1.3 quadrillion tokens per month,43.33,https://the-decoder.com/google-boasts-1-3-quadrillion-tokens-each-month-but-the-figure-is-mostly-window-dressing/
+2026-05-19,Google (all surfaces),3.2 quadrillion tokens per month,106.67,https://www.theregister.com/ai-ml/2026/05/19/google-touts-tokenmaxxing-huge-capex-and-ai-agents-at-i/o/5242983
+2026-05-19,Google (model APIs),~19B tokens per minute,27.36,https://www.digit.in/features/general/google-io-2026-sundar-pichai-gave-numbers-to-explain-rapid-ai-adoption.html
+2026-07-23,Google (model APIs),~22B tokens per minute,31.68,https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/
+2026-10-29,Google (model APIs),~32B tokens per minute,46.08,https://fourweekmba.com/ai-googles-api-nears-46-trillion-tokens-a-day-up-over-4x/

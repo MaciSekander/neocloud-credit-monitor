@@ -1,0 +1,7 @@
+metric,value,unit,note,source_url
+nvidia_aicp_floor_gb300,2.35,USD per GPU-hour,NVIDIA AI Cloud Partner backstop floor (6-yr),https://newsletter.semianalysis.com/p/nvidias-backstop-universe-heads-i
+gb300_5yr_contract,4.55,USD per GPU-hour,Midpoint of $4.50–4.60 5-yr market contracts,https://newsletter.semianalysis.com/p/nvidias-backstop-universe-heads-i
+ddtl4_dscr_covenant,1.15,x,CoreWeave DDTL 4.0 DSCR covenant,https://davefriedman.substack.com/p/coreweave-piles-on-more-debt
+h100_decay_2023_25,0.43,lambda per year,H100 rent decay before the Oct 2025 break (project finding),
+b200_dcf_decay,0.27,lambda per year,B200 rent decay implied by Silicon Data DCF (project finding),
+h100_resale_decay,0.61,lambda per year,H100 rent decay implied by realized resale prices (project finding),

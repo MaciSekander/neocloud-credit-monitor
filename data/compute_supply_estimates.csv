@@ -1,0 +1,8 @@
+id,label,year,low_gw,base_gw,high_gw,basis,source,source_url
+add_2026_ms,Global datacenter GW added in 2026,2026,,24,,Morgan Stanley forecast of global additions,Shanu Mathew citing Morgan Stanley,https://www.shanumathew.com/writing/data-centers-focus-on-energized-gw
+add_2027,Global datacenter GW added in 2027,2027,25,43,50,"Base: SemiAnalysis forecast. Low: Altimeter (Brad Gerstner). High: SemiAnalysis headline",SemiAnalysis Datacenter Industry Model,https://newsletter.semianalysis.com/p/datacenters-2027-the-year-of-acceleration
+adv_2027,Datacenter GW in advanced construction for 2027 delivery,2027,,24,,"Across about 40 campuses, most more than halfway built",SemiAnalysis,https://newsletter.semianalysis.com/p/datacenters-2027-the-year-of-acceleration
+ai_cap_2025,AI share of global datacenter capacity,2025,,12.6,,14% of an estimated 90 GW,Structure Research via DayOne F-1,https://www.sec.gov/Archives/edgar/data/0002118192/000119312526414188/d223752df1.htm
+ai_cap_2030,AI share of global datacenter capacity,2030,,92.3,,41% of a projected 225 GW,Structure Research via DayOne F-1,https://www.sec.gov/Archives/edgar/data/0002118192/000119312526414188/d223752df1.htm
+crwv_active,CoreWeave active power,2026,,1.5,,As of Q2 2026,CoreWeave Q2 2026 results (capex tracker),https://investors.coreweave.com
+crwv_contracted,CoreWeave contracted power,2026,,4.2,,As of Aug 11 2026,CoreWeave Q2 2026 earnings call (capex tracker),https://investors.coreweave.com

@@ -1,0 +1,10 @@
+metric_id,pillar,metric,weight,measure,s5,s4,s3,s2,s1
+UE1,Unit economics,Adjusted EBITDA margin (AI cloud where reported),0.15,Adj. EBITDA ÷ revenue,≥60%,50–60%,40–50%,25–40%,<25% or not disclosed
+UE2,Unit economics,Operating margin after depreciation,0.15,GAAP operating income ÷ revenue,≥25%,15–25%,8–15%,0–8%,<0% or not disclosed
+DQ1,Customer quality (KYC),Backlog with investment-grade counterparties,0.10,Share of backlog,≥85%,65–85%,45–65%,25–45%,<25%
+DQ2,Customer quality (KYC),Largest customer share of backlog,0.10,Largest single counterparty ÷ backlog,≤20%,20–35%,35–50%,50–70%,>70%
+DQ3,Customer quality (KYC),Credit support from customers,0.05,Prepayments; take-or-pay; termination rights,Prepay ≥75% of GPU capex,Take-or-pay + partial prepay,Take-or-pay,Weak or unclear terms,Contract open to termination
+DQ4,Customer quality (KYC),Inference and platform revenue,0.05,Revenue beyond bare-metal GPU leasing,Material token / platform revenue,Scaling inference product,Some software / API,Minor,None
+EX1,Execution,Active power ÷ contracted power,0.15,MW energized ÷ MW contracted,≥60%,45–60%,30–45%,15–30%,<15% or missed delivery
+FL1,Fleet and residual value,Share of fleet on current generation,0.10,GB200/GB300/B300 share of GPUs,≥80%,60–80%,40–60%,20–40%,<20%
+CS1,Financial resilience,Adj. EBITDA ÷ interest expense,0.15,Quarterly adj. EBITDA ÷ net interest,≥6x,4–6x,2.5–4x,1.5–2.5x,<1.5x or not disclosed

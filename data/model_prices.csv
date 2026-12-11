@@ -1,0 +1,5 @@
+model,usd_per_m_input,usd_per_m_output,basis,source_url,usd_per_m_blended_8to1
+DeepSeek-V4-Pro,0.435,0.87,OpenRouter listed rate,https://daily.dev/posts/deepseek-v4-pro-0813-b1mmdmajb,0.4833
+GLM-5.2,0.3248,1.021,OpenRouter listed rate,https://openrouter.ai/compare/meta/muse-spark-1.2/z-ai/glm-5.2,0.4022
+Kimi-K3,2.55,12.75,OpenRouter listed rate,https://openrouter.ai/compare/meta/muse-spark-1.3/moonshotai/kimi-k3,3.6833
+Muse-Spark-Open,1.25,4.25,OpenRouter listed rate,https://www.aipricing.guru/models/openrouter-muse-spark-open/,1.5833

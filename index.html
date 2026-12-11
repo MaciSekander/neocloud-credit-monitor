@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neocloud Credit and Compute Monitor</title>
+<meta name="description" content="How lenders price AI compute, what a GPU earns selling tokens, token demand, GPU supply, and a Compute Economics Rating for neoclouds.">
+<link rel="stylesheet" href="theme.css">
+<script src="d3.min.js"></script>
+<script src="dash.js"></script>
+</head>
+<body>
+<div id="dash-root">
+<div class="site-bar"><span>Neocloud Credit and Compute Monitor</span><span>Data as of December 10, 2026 · <a href="https://github.com/MaciSekander/neocloud-credit-monitor">Source and data on GitHub</a></span></div>
+<style>
+.va { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 920px; }
+.va h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.va h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.va-lede { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 0.8); line-height: 1.35; margin: var(--cds-gap-md) 0 0; max-width: 34em; }
+.va-lede b, .va-sub b, .va-section p b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.va-sub { color: var(--color-fg-muted); line-height: 1.5; margin: var(--cds-gap-sm) 0 0; max-width: 70ch; }
+.va-section { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.va-section > p { margin: 0; color: var(--color-fg-muted); line-height: 1.5; max-width: 70ch; }
+.va-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.va-chart { position: relative; min-height: 260px; }
+.va-chart svg { display: block; width: 100%; overflow: visible; }
+.va-chart .tick text, .va-lbl { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.va-chart .domain, .va-chart .tick line { stroke: var(--cds-chart-axis); }
+.va-chart .va-grid line { stroke: var(--cds-chart-grid); }
+.va-chart .va-grid .domain { display: none; }
+.va-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; font-variant-numeric: tabular-nums; }
+.va-tip-title { color: var(--cds-text-secondary); margin-bottom: 2px; }
+.va-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+.va-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.va-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.va-sw.va-dot { border-radius: 50%; }
+.va-sw.va-dash { height: 2px; width: 14px; border-radius: 0; }
+.va-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; line-height: 1.45; }
+.va details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); }
+.va details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.va-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-lg) 0 var(--cds-gap-xs); }
+.va-mtext { color: var(--color-fg-muted); line-height: 1.5; max-width: 75ch; margin: 0; font-size: var(--cds-font-size-caption); }
+.va-steps b, .va details li b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.va-tablewrap { overflow-x: auto; }
+.va-ctrls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); margin: var(--cds-gap-md) 0; }
+.va-ctrl { display: flex; flex-direction: column; gap: 6px; font-size: var(--cds-font-size-caption); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.va-ctrl .dash-select { width: 100%; font-weight: 400; }
+.va-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.va-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.va-table td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.va-table .va-num { text-align: right; }
+.va details li { margin: 6px 0; color: var(--color-fg-muted); line-height: 1.45; font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="va">
+  <header id="top">
+    <h1>Lenders credit the rent, but the GPU earns its money selling tokens</h1>
+    <p class="va-lede" data-read lang="en">A GB300 selling DeepSeek V4 Pro tokens earns <b class="dash-skeleton" data-draw="va-rev" data-source="token_vs_rent" data-field="revenue_usd_per_gpu_hr" data-row="0">—</b> an hour at half its benchmark peak, <b class="dash-skeleton" data-draw="va-mult" data-source="token_vs_rent" data-field="multiple" data-row="0">—</b> the <b class="dash-skeleton" data-draw="va-rent" data-source="token_vs_rent" data-field="contract_rent" data-row="0">—</b> it rents for on a five-year contract.</p>
+    <p class="va-sub" data-read lang="en">Neocloud loans are sized on that rent alone. Meanwhile token demand on OpenRouter is compounding at <b class="dash-skeleton" data-draw="va-growth" data-source="token_demand" data-field="x_per_year" data-where="source=openrouter">—</b> a year, and frontier chips serve an order of magnitude more tokens per dollar than the older chips still renting at scarcity prices.</p>
+  </header>
+
+  <section class="va-section" id="demand">
+    <h2>Token demand: tokens served per day, trillions (log scale)</h2>
+    <p data-read lang="en">OpenRouter served <b class="dash-skeleton" data-draw="va-or" data-source="token_demand" data-field="latest_t_per_day" data-where="source=openrouter">—</b> trillion tokens a day in its latest full week. Google's model APIs alone serve <b class="dash-skeleton" data-draw="va-gapi" data-source="token_demand" data-field="latest_t_per_day" data-where="source=google_api">—</b> trillion. Agents, which call models many times per task, are what is compounding.</p>
+    <div class="va-card" id="card-va-demand" data-embeddable>
+      <div class="va-chart" data-draw="va-demand" data-source="token_weekly token_disclosures" style="min-height: 280px">—</div>
+      <div class="va-legend" aria-hidden="true">
+        <span><i class="va-sw" data-color="0"></i>OpenRouter, weekly (all models)</span>
+        <span><i class="va-sw va-dot" data-color="1"></i>Google, all products</span>
+        <span><i class="va-sw va-dot" data-color="2"></i>Google, model APIs only</span>
+      </div>
+      <p class="va-note">OpenRouter: every model on its public rankings chart, partial weeks dropped. Google: totals from I/O and earnings calls, as a daily rate. Different populations, so compare growth, not levels.</p>
+    </div>
+  </section>
+
+  <section class="va-section" id="open-closed">
+    <h2>Open vs closed models: weekly tokens on OpenRouter, trillions</h2>
+    <p data-read lang="en">Both kinds of model are growing, and open weights are growing faster. In a year, open-model tokens grew <b class="dash-skeleton" data-draw="va-oc-openx">—</b> and closed-model tokens <b class="dash-skeleton" data-draw="va-oc-closedx">—</b>. Open weights now carry <b class="dash-skeleton" data-draw="va-oc-share">—</b> of the volume, up from <b class="dash-skeleton" data-draw="va-oc-share0">—</b>. Every one of those tokens runs on someone's GPUs, and most open-model traffic is served by neoclouds and inference providers rather than the labs that trained the models.</p>
+    <div class="va-card" id="card-va-open-closed">
+      <div class="va-chart" data-draw="va-oc" style="min-height: 280px">—</div>
+      <div class="va-legend" aria-hidden="true">
+        <span><i class="va-sw" data-color="0"></i>Open weights</span>
+        <span><i class="va-sw" style="background: var(--cds-chart-muted)"></i>Closed</span>
+      </div>
+      <p class="va-note">Mon–Sun UTC weeks summed from OpenRouter's daily top 50 models, so usage below the cutoff is missing; partial weeks dropped. Compiled by Interconnects (<a href="https://dashboard.interconnects.ai">dashboard.interconnects.ai</a>). In the latest full week, Chinese developers' models made up <b data-draw="va-oc-china">—</b> of open-weight tokens. Providers tokenize differently, so counts are not strictly comparable.</p>
+    </div>
+  </section>
+
+  <section class="va-section" id="efficiency">
+    <h2>What a dollar of GPU buys: millions of tokens per $1 of ownership cost, at chat speed</h2>
+    <p data-read lang="en">On large frontier models, the newest chips are an order of magnitude cheaper per token. Kimi K3 cannot be served on an H200 at chat speed at all.</p>
+    <div class="va-card" id="card-va-tco" data-embeddable>
+      <div class="va-chart" data-draw="va-tco" data-source="frontier_models" style="min-height: 420px">—</div>
+      <p class="va-note">SemiAnalysis InferenceX, 8K in / 1K out, best framework per chip at 50 or more tokens per second per user. Cost uses SemiAnalysis's total cost of ownership. No H100 runs exist for these models: they don't fit in one 8-GPU server.</p>
+    </div>
+  </section>
+
+  <section class="va-section" id="revenue">
+    <h2>What a GPU earns per hour selling DeepSeek V4 Pro tokens, against what it rents for</h2>
+    <p data-read lang="en">At OpenRouter's cheapest listed price and half of benchmark peak, every Blackwell-class chip earns many times its rent. The H200 barely clears it.</p>
+    <div class="va-card" id="card-va-revenue" data-embeddable>
+      <div class="va-chart" data-draw="va-revenue" data-source="token_vs_rent inference_margin gpu_latest" style="min-height: 220px">—</div>
+      <div class="va-legend" aria-hidden="true">
+        <span><i class="va-sw" data-color="0"></i>Token revenue per GPU-hour</span>
+        <span><i class="va-sw va-dash" style="background: var(--cds-chart-reference)"></i>GB300 five-year contract rent</span>
+      </div>
+      <p class="va-note">Price blended 8 input : 1 output to match the benchmark. An upper bound: real traffic has idle capacity, long contexts and cache discounts, and other providers charge 2–4× more than this listing.</p>
+    </div>
+  </section>
+
+  <section class="va-section" id="rents">
+    <h2>GPU-hour rent: on-demand list price, monthly median</h2>
+    <p data-read lang="en">Old silicon is priced by scarcity, not by what it produces. H100 rent is <b class="dash-skeleton" data-draw="va-h100" data-source="gpu_latest" data-field="latest" data-where="series=h100_list">—</b>, <b class="dash-skeleton" data-draw="va-h100-yoy" data-source="gpu_latest" data-field="yoy_pct" data-where="series=h100_list">—</b> on a year earlier, even as Blackwell lands.</p>
+    <div class="va-card" id="card-va-rents" data-embeddable>
+      <div class="va-chart" data-draw="va-rents" data-source="gpu_prices" style="min-height: 260px">—</div>
+      <div class="va-legend" aria-hidden="true">
+        <span><i class="va-sw" data-color="0"></i>H100 list</span>
+        <span><i class="va-sw" data-color="1"></i>B200 list</span>
+      </div>
+      <p class="va-note">Lambda and RunPod on-demand pricing pages via the Wayback Machine and daily snapshots. Term contracts and spot indices are not shown.</p>
+    </div>
+  </section>
+
+  <section class="va-section" id="price-signal">
+    <h2>Price as a demand signal: what a token costs on an H100, relative to a B200</h2>
+    <p data-read lang="en">If rents followed efficiency, a token would cost the same on either chip. Instead, serving DeepSeek-R1 on an H100 costs <b class="dash-skeleton" data-draw="va-sp-latest">—</b> as much per token as on a B200, and buyers still pay it. Paying a premium for old silicon is what excess demand looks like. The premium peaked at <b class="dash-skeleton" data-draw="va-sp-peak">—</b> and has eased as B200 rents rose faster than H100 rents: the market is starting to price efficiency.</p>
+    <div class="va-card" id="card-va-premium">
+      <div class="va-chart" data-draw="va-premium" style="min-height: 260px">—</div>
+      <div class="va-legend" aria-hidden="true">
+        <span><i class="va-sw" data-color="0"></i>DeepSeek-R1</span>
+        <span><i class="va-sw" data-color="1"></i>gpt-oss-120b</span>
+        <span><i class="va-sw" data-color="2"></i>Llama 3.3 70B</span>
+        <span><i class="va-sw va-dash" style="background: var(--cds-chart-reference)"></i>Parity: price matches efficiency</span>
+      </div>
+      <p class="va-note">Premium = (H100 rent ÷ B200 rent) × (B200 tokens per second ÷ H100 tokens per second). Rents are monthly on-demand list medians; throughput is InferenceX at 50 tokens per second per user. Above 1, a buyer pays more per token on the older chip.</p>
+    </div>
+  </section>
+
+  <section class="va-section" id="supply">
+    <h2>Supply: gigawatts coming online, and when token supply could overtake demand</h2>
+    <p data-read lang="en">Forecasts for new datacenter capacity in 2027 run from <b class="dash-skeleton" data-draw="va-gw-low">—</b> to <b class="dash-skeleton" data-draw="va-gw-high">—</b> GW, after about <b class="dash-skeleton" data-draw="va-gw-26">—</b> GW in 2026. AI's share of global capacity is projected to grow from <b class="dash-skeleton" data-draw="va-ai25">—</b> GW in 2025 to <b class="dash-skeleton" data-draw="va-ai30">—</b> GW in 2030. Most of it will be filled with Blackwell and Rubin, each generation serving several times more tokens per megawatt than the last. That combination is what ends the scarcity premium.</p>
+    <div class="va-card" id="card-va-gw">
+      <div class="va-chart" data-draw="va-gw" style="min-height: 200px">—</div>
+      <p class="va-note">Bars are the base case; whiskers span the low and high published estimates. CoreWeave alone reports <b data-draw="va-crwv-a">—</b> GW active against <b data-draw="va-crwv-c">—</b> GW contracted. Sources: SemiAnalysis, Morgan Stanley, Altimeter, Structure Research, company filings.</p>
+    </div>
+    <div class="va-card" id="card-va-balance">
+      <h3 class="va-h3" style="margin-top: 0">Token supply capacity vs token demand, indexed to 2026 (log scale)</h3>
+      <p class="va-note" style="margin-top: 4px">Supply capacity grows with gigawatts × tokens per gigawatt. When the supply line crosses above demand, the market loosens and rents fall toward cost per token: the correction.</p>
+      <div class="va-ctrls">
+        <label class="va-ctrl"><span>1 · How fast are AI data centers being built?</span>
+          <select class="dash-select" id="bal-gw" aria-label="How fast AI data center power grows each year">
+            <option value="1.3">Slower: power grows 1.3× a year</option>
+            <option value="data" selected>Expected: about 1.5× a year (industry forecast)</option>
+            <option value="1.7">Faster: power grows 1.7× a year</option>
+            <option value="2">Boom: power doubles every year</option>
+          </select>
+        </label>
+        <label class="va-ctrl"><span>2 · How much more can each data center serve?</span>
+          <select class="dash-select" id="bal-eff" aria-label="How much more each gigawatt serves each year">
+            <option value="1.5">A little: 1.5× more tokens a year (better software only)</option>
+            <option value="2" selected>Typical: 2× more tokens a year (new chips plus software)</option>
+            <option value="3">A big jump: 3× more tokens a year (Rubin arrives at scale)</option>
+          </select>
+        </label>
+        <label class="va-ctrl"><span>3 · How fast does token demand grow?</span>
+          <select class="dash-select" id="bal-dem" aria-label="How fast demand for tokens grows each year">
+            <option value="3" selected>Steady: 3× a year (pace of paid business API use)</option>
+            <option value="5">Strong: 5× a year (pace of all consumer and business AI use)</option>
+            <option value="10">Explosive: 10× a year (agents take off)</option>
+          </select>
+        </label>
+      </div>
+      <div class="va-chart" data-draw="va-balance" style="min-height: 260px">—</div>
+      <div class="va-legend" aria-hidden="true">
+        <span><i class="va-sw" data-color="0"></i>Token supply capacity</span>
+        <span><i class="va-sw" data-color="1"></i>Token demand</span>
+      </div>
+      <p class="va-note" data-draw="va-balance-read">—</p>
+    </div>
+  </section>
+
+  <section class="va-section" id="stress">
+    <h2>Where a GPU loan breaks: worst-year cash earned ÷ loan payment</h2>
+    <p data-read lang="en">A loan sized on rent needs about half its hours on contract to survive the H100's 2023–25 rent decline at the <b class="dash-skeleton" data-draw="va-cov" data-source="benchmarks" data-field="value" data-where="metric=ddtl4_dscr_covenant">—</b> covenant. That is why lenders insist on investment-grade contracts or an NVIDIA backstop.</p>
+    <div class="va-card" id="card-va-dscr" data-embeddable>
+      <div class="va-chart" data-draw="va-dscr" data-source="benchmarks" style="min-height: 300px">—</div>
+      <div class="va-legend" aria-hidden="true">
+        <span><i class="va-sw" style="background: var(--color-bad)"></i>Below the covenant</span>
+        <span><i class="va-sw" style="background: var(--color-warn)"></i>Within 25% of it</span>
+        <span><i class="va-sw" style="background: var(--color-ok)"></i>Safe</span>
+      </div>
+      <p class="va-note">One GPU: $70,000 all-in, 70% loan, 9.5% interest, five-year level payments, 85% utilization, $1.00 an hour running cost, open-market rent starting at $6.00. Contract rate from the GB300 five-year benchmark. The outlined square is 30% contracted at the H100's past pace.</p>
+    </div>
+  </section>
+
+  <section class="va-section" id="rating">
+    <h2>A rating built on compute: Compute Economics Rating by operator</h2>
+    <p data-read lang="en">Scoring unit economics, buyers, execution, fleet and resilience instead of the parent's balance sheet separates operators that credit ratings lump together. <b class="dash-skeleton" data-draw="va-top" data-source="cer_summary" data-field="company" data-row="0">—</b> leads at <b class="dash-skeleton" data-draw="va-top-grade" data-source="cer_summary" data-field="grade" data-row="0">—</b>.</p>
+    <div class="va-card" id="card-va-cer" data-embeddable>
+      <div class="va-chart" data-draw="va-cer" data-source="cer_summary" style="min-height: 220px">—</div>
+      <div class="va-legend" aria-hidden="true">
+        <span><i class="va-sw" data-color="0"></i>Unit economics (30%)</span>
+        <span><i class="va-sw" data-color="1"></i>Customer quality (30%)</span>
+        <span><i class="va-sw" data-color="2"></i>Execution (15%)</span>
+        <span><i class="va-sw" data-color="3"></i>Fleet (10%)</span>
+        <span><i class="va-sw" data-color="4"></i>Financial resilience (15%)</span>
+      </div>
+      <p class="va-note">Draft v1. Grade bands: CE-AA ≥ 4.25, CE-A ≥ 3.75, CE-BBB ≥ 3.25, CE-BB ≥ 2.75, CE-B ≥ 2.25, CE-CCC below. Undisclosed data scores 1.</p>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>Method: how the Compute Economics Rating is built, and other caveats</summary>
+    <h3 class="va-h3">What the rating measures</h3>
+    <p class="va-mtext">Credit ratings ask whether a parent company can repay unsecured debt. The Compute Economics Rating asks a different question: how profitably does this operator sell compute, and how good are the buyers paying for it? Grades carry a CE prefix (CE-AA to CE-CCC) so they are never mistaken for credit ratings.</p>
+    <h3 class="va-h3">How a score is built</h3>
+    <ol class="va-steps">
+      <li><b>Collect nine metrics in five pillars.</b> Unit economics, customer quality (know your buyer), execution, fleet and residual value, and financial resilience. Each metric comes from filings, earnings releases or financing disclosures.</li>
+      <li><b>Score each metric 1 to 5 against fixed thresholds.</b> The thresholds are in the table below, so the same number always earns the same score whoever is rated.</li>
+      <li><b>Treat missing data the way an agency would.</b> A metric the operator does not disclose scores 1. A figure that is public but not yet pulled scores a neutral 3 and is marked Pending. Our own estimates are labelled Estimate.</li>
+      <li><b>Weight and add.</b> Score = sum of each metric's score × its weight. The weights add to 100%, with unit economics and customer quality carrying 30% each, because margin and buyer quality decide whether the cash arrives.</li>
+      <li><b>Map the score to a grade.</b> CE-AA at 4.25 or above, CE-A at 3.75, CE-BBB at 3.25, CE-BB at 2.75, CE-B at 2.25, and CE-CCC below that.</li>
+      <li><b>Show how much rests on disclosure.</b> Each grade is published with the share of its weight that comes from disclosed figures, so a reader can see how firm it is.</li>
+    </ol>
+    <h3 class="va-h3">Metrics, weights and thresholds</h3>
+    <div class="va-tablewrap">
+      <table class="va-table">
+        <thead><tr><th>Pillar</th><th>Metric</th><th class="va-num">Weight</th><th>Scores 5</th><th>Scores 3</th><th>Scores 1</th></tr></thead>
+        <tbody data-draw="va-method"></tbody>
+      </table>
+    </div>
+    <h3 class="va-h3">Why these pillars</h3>
+    <ul>
+      <li><b>Unit economics</b> uses operating margin after depreciation as well as EBITDA margin, so an operator cannot look profitable by depreciating GPUs slowly.</li>
+      <li><b>Customer quality</b> grades buyers in five tiers: hyperscalers, frontier labs, enterprises, AI startups and resellers, and on-demand or spot users. It rewards prepayments and inference or platform revenue, and penalises concentration and contracts the buyer can terminate.</li>
+      <li><b>Execution</b> compares power that is live with power that is contracted, because a backlog that can't be delivered isn't revenue.</li>
+      <li><b>Fleet and residual value</b> rewards current-generation chips, whose cost per token keeps them rentable as prices normalise.</li>
+      <li><b>Financial resilience</b> is EBITDA over interest: how much room the operator has before debt service bites.</li>
+    </ul>
+    <h3 class="va-h3">Share of each grade resting on disclosed data</h3>
+    <ul data-draw="va-basis"></ul>
+    <h3 class="va-h3">Other caveats</h3>
+    <ul>
+      <li>Token revenue per GPU-hour = OpenRouter listed price (8 input : 1 output) × InferenceX total tokens per second per GPU × 3,600 × 50% utilization.</li>
+      <li>Throughput and ownership cost: SemiAnalysis InferenceX frontier runs. Disaggregated runs count prefill and decode GPUs together.</li>
+      <li>Rent decline rates: 24% a year is Silicon Data's B200 expectation, 35% the H100's 2023–25 path, 46% what used-H100 sale prices imply.</li>
+      <li>Stress test: annual, per GPU, mid-year rent, no reserves, taxes or cash sweep. Capex, interest, utilization and running cost are illustrative.</li>
+    </ul>
+  </details>
+</div>
+
+
+<div class="site-foot">Research, not investment advice. Sources: SemiAnalysis InferenceX; OpenRouter rankings; Interconnects open-model dashboard; Google disclosures; Lambda and RunPod pricing via the Wayback Machine; Silicon Data; company filings and financing releases; SemiAnalysis, Morgan Stanley, Altimeter and Structure Research capacity estimates. Every chart is drawn from the CSV files in the <code>data/</code> folder of the repository.</div>
+</div>
+<script src="va.js"></script>
+</body>
+</html>

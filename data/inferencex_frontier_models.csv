@@ -1,0 +1,49 @@
+model,chip,band,tokens_per_usd_m,out_tok_s_per_chip,framework,precision,physical_chips,run_url,key
+DeepSeek-V4-Pro,B200,25,98.74,345.8,dynamo-sglang,fp4,24,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/35345548475/attempts/1,DeepSeek-V4-Pro B200 25
+DeepSeek-V4-Pro,B200,50,98.74,345.8,dynamo-sglang,fp4,24,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/35345548475/attempts/1,DeepSeek-V4-Pro B200 50
+DeepSeek-V4-Pro,B200,100,79.12,305.5,dynamo-sglang,fp4,16,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/35345548475/attempts/1,DeepSeek-V4-Pro B200 100
+DeepSeek-V4-Pro,GB300 NVL72,25,224.07,1077.4,dynamo-sglang,fp4,24,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/39763988786/attempts/2,DeepSeek-V4-Pro GB300 NVL72 25
+DeepSeek-V4-Pro,GB300 NVL72,50,224.07,1077.4,dynamo-sglang,fp4,24,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/39763988786/attempts/2,DeepSeek-V4-Pro GB300 NVL72 50
+DeepSeek-V4-Pro,GB300 NVL72,100,173.93,812.8,dynamo-sglang,fp4,32,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/39763988786/attempts/2,DeepSeek-V4-Pro GB300 NVL72 100
+DeepSeek-V4-Pro,H200,25,17.81,47.9,dynamo-sglang,fp8,8,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/34857875250/attempts/1,DeepSeek-V4-Pro H200 25
+DeepSeek-V4-Pro,H200,50,17.81,47.9,dynamo-sglang,fp8,8,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/34857875250/attempts/1,DeepSeek-V4-Pro H200 50
+DeepSeek-V4-Pro,H200,100,17.81,47.9,dynamo-sglang,fp8,8,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/34857875250/attempts/1,DeepSeek-V4-Pro H200 100
+DeepSeek-V4-Pro,MI355X,25,191.53,614.3,mori-sglang,fp4,16,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/40473082761/attempts/4,DeepSeek-V4-Pro MI355X 25
+DeepSeek-V4-Pro,MI355X,50,191.53,614.3,mori-sglang,fp4,16,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/40473082761/attempts/4,DeepSeek-V4-Pro MI355X 50
+DeepSeek-V4-Pro,MI355X,100,125.11,389.5,mori-sglang,fp4,16,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/40473082761/attempts/4,DeepSeek-V4-Pro MI355X 100
+GLM-5.2,B200,25,41.52,149.0,dynamo-sglang,fp4,16,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/41003299710/attempts/1,GLM-5.2 B200 25
+GLM-5.2,B200,50,41.52,149.0,dynamo-sglang,fp4,16,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/41003299710/attempts/1,GLM-5.2 B200 50
+GLM-5.2,B200,100,30.53,115.1,dynamo-sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/41003299710/attempts/1,GLM-5.2 B200 100
+GLM-5.2,B300,25,66.98,297.6,dynamo-sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38356572105/attempts/2,GLM-5.2 B300 25
+GLM-5.2,B300,50,66.98,297.6,dynamo-sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38356572105/attempts/2,GLM-5.2 B300 50
+GLM-5.2,B300,100,41.5,184.5,dynamo-sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38356572105/attempts/2,GLM-5.2 B300 100
+GLM-5.2,GB300 NVL72,25,103.48,476.3,dynamo-sglang,fp4,20,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/45930462471/attempts/9,GLM-5.2 GB300 NVL72 25
+GLM-5.2,GB300 NVL72,50,103.48,476.3,dynamo-sglang,fp4,20,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/45930462471/attempts/9,GLM-5.2 GB300 NVL72 50
+GLM-5.2,GB300 NVL72,100,103.48,476.3,dynamo-sglang,fp4,20,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/45930462471/attempts/9,GLM-5.2 GB300 NVL72 100
+GLM-5.2,MI355X,25,66.15,207.1,sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/43487923974/attempts/1,GLM-5.2 MI355X 25
+GLM-5.2,MI355X,50,57.75,174.3,sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/43487923974/attempts/1,GLM-5.2 MI355X 50
+GLM-5.2,MI355X,100,40.3,135.6,sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/43487923974/attempts/1,GLM-5.2 MI355X 100
+Kimi-K3,B200,25,20.86,75.7,dynamo-vllm,fp4,16,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/40230046594/attempts/2,Kimi-K3 B200 25
+Kimi-K3,B200,50,17.74,56.3,dynamo-vllm,fp4,16,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/40230046594/attempts/2,Kimi-K3 B200 50
+Kimi-K3,B200,100,8.73,33.8,dynamo-vllm,fp4,16,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/40230046594/attempts/2,Kimi-K3 B200 100
+Kimi-K3,GB300 NVL72,25,41.4,205.8,dynamo-vllm,fp4,40,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/40239967341/attempts/1,Kimi-K3 GB300 NVL72 25
+Kimi-K3,GB300 NVL72,50,38.01,177.6,dynamo-vllm,fp4,40,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/40239967341/attempts/1,Kimi-K3 GB300 NVL72 50
+Kimi-K3,GB300 NVL72,100,23.88,110.9,dynamo-vllm,fp4,24,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/40239967341/attempts/1,Kimi-K3 GB300 NVL72 100
+Kimi-K3,H200,25,,,vllm,fp4,32,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/30781313910/attempts/3,Kimi-K3 H200 25
+Kimi-K3,H200,50,,,vllm,fp4,32,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/30781313910/attempts/3,Kimi-K3 H200 50
+Kimi-K3,H200,100,,,vllm,fp4,32,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/30781313910/attempts/3,Kimi-K3 H200 100
+Kimi-K3,MI355X,25,26.12,82.0,vllm-disagg,fp4,16,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38295633957/attempts/4,Kimi-K3 MI355X 25
+Kimi-K3,MI355X,50,26.12,74.7,vllm-disagg,fp4,16,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38295633957/attempts/4,Kimi-K3 MI355X 50
+Kimi-K3,MI355X,100,13.33,36.7,vllm-disagg,fp4,24,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38295633957/attempts/4,Kimi-K3 MI355X 100
+Muse-Spark-Open,B300,25,89.33,385.6,sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/44439972821/attempts/3,Muse-Spark-Open B300 25
+Muse-Spark-Open,B300,50,89.33,385.6,sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/44439972821/attempts/3,Muse-Spark-Open B300 50
+Muse-Spark-Open,B300,100,76.33,324.9,sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/44439972821/attempts/3,Muse-Spark-Open B300 100
+Muse-Spark-Open,GB300 NVL72,25,124.26,643.0,dynamo-sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/46857049375/attempts/7,Muse-Spark-Open GB300 NVL72 25
+Muse-Spark-Open,GB300 NVL72,50,124.26,643.0,dynamo-sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/46857049375/attempts/7,Muse-Spark-Open GB300 NVL72 50
+Muse-Spark-Open,GB300 NVL72,100,115.51,537.5,dynamo-sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/46857049375/attempts/7,Muse-Spark-Open GB300 NVL72 100
+Muse-Spark-Open,H200,25,63.62,136.0,sglang,fp4,8,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/48275760299/attempts/1,Muse-Spark-Open H200 25
+Muse-Spark-Open,H200,50,63.62,136.0,sglang,fp4,8,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/48275760299/attempts/1,Muse-Spark-Open H200 50
+Muse-Spark-Open,H200,100,63.62,136.0,sglang,fp4,8,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/48275760299/attempts/1,Muse-Spark-Open H200 100
+Muse-Spark-Open,MI355X,25,138.76,433.9,sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47976344016/attempts/2,Muse-Spark-Open MI355X 25
+Muse-Spark-Open,MI355X,50,138.76,433.9,sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47976344016/attempts/2,Muse-Spark-Open MI355X 50
+Muse-Spark-Open,MI355X,100,118.56,330.2,sglang,fp4,4,https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47976344016/attempts/2,Muse-Spark-Open MI355X 100
