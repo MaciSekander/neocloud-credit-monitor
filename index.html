@@ -86,6 +86,20 @@
     </div>
   </section>
 
+  <section class="va-section" id="jevons">
+    <h2>Cheaper tokens, more compute: indexed to April 2026 = 100 (log scale)</h2>
+    <p data-read lang="en">This is Jevons paradox in the compute market. Since April, OpenRouter's daily token volume has grown <b class="dash-skeleton" data-draw="va-jv-tok" data-source="jevons_summary">—</b>, while the GPUs that produce those tokens got more expensive, not cheaper: H100 list rent is <b class="dash-skeleton" data-draw="va-jv-h100" data-source="jevons_summary">—</b> and B200 <b class="dash-skeleton" data-draw="va-jv-b200" data-source="jevons_summary">—</b>. Making intelligence cheaper has not reduced the compute it needs. It has raised it.</p>
+    <div class="va-card" id="card-va-jevons" data-embeddable>
+      <div class="va-chart" data-draw="va-jevons" data-source="token_weekly gpu_prices" style="min-height: 280px">—</div>
+      <div class="va-legend" aria-hidden="true">
+        <span><i class="va-sw" data-color="0"></i>OpenRouter tokens per day</span>
+        <span><i class="va-sw" data-color="1"></i>B200 list rent</span>
+        <span><i class="va-sw" data-color="2"></i>H100 list rent</span>
+      </div>
+      <p class="va-note">Tokens: OpenRouter weekly totals, full weeks only, indexed to the week of April 6, 2026. Rents: monthly median on-demand list price (Lambda, RunPod), indexed to April 2026. List prices move slowly; traded market prices rose faster. Over a similar window, a16z, using Ornn Data and OpenRouter (Apr 10 to Dec 8, 2026), found the average price per token fell to 29% of its April level while total token spend rose to 303%, and Ornn's market index put H200 at 218% and B200 at 210%. Spend rising as price falls means usage grew about twice as fast as prices fell. Part of the price decline is a shift toward cheaper open-weight models, so not all of the growth is a response to price.</p>
+    </div>
+  </section>
+
   <section class="va-section" id="efficiency">
     <h2>What a dollar of GPU buys: millions of tokens per $1 of ownership cost, at chat speed</h2>
     <p data-read lang="en">On large frontier models, the newest chips are an order of magnitude cheaper per token. Kimi K3 cannot be served on an H200 at chat speed at all.</p>

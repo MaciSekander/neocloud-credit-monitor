@@ -259,6 +259,47 @@ dash.draw('va-oc', (el) => {
   }
 });
 
+// ---------- Jevons: cheaper tokens, more compute ----------
+const VA_JV_TOK0 = '2026-04-06', VA_JV_RENT0 = '2026-04';
+dash.calc('jevons_summary', {
+  title: 'Token volume and GPU rent since April 2026, indexed',
+  description: 'OpenRouter tokens per day in the latest full week against the week of April 6, 2026, and H100 and B200 list rent in the latest month against April 2026.',
+  inputs: ['token_weekly', 'gpu_prices'],
+  fn: (token_weekly, gpu_prices) => {
+    const w = token_weekly.filter((r) => r.complete === 'yes').sort((a, b) => d3.ascending(a.week, b.week));
+    const t0 = w.find((r) => r.week === VA_JV_TOK0), t1 = w[w.length - 1];
+    const rent = (s) => { const rs = gpu_prices.filter((r) => r.series === s).sort((a, b) => d3.ascending(a.month, b.month)); const a = rs.find((r) => r.month === VA_JV_RENT0), b = rs[rs.length - 1]; return a && b ? Math.round((+b.usd_per_gpu_hr / +a.usd_per_gpu_hr - 1) * 1000) / 10 : null; };
+    return [{ tokens_x: t0 && t1 ? Math.round(+t1.tokens_t_per_day / +t0.tokens_t_per_day * 10) / 10 : null, latest_week: t1 ? t1.week : null,
+      h100_pct: rent('h100_list'), b200_pct: rent('b200_list') }];
+  }
+});
+const vaPct = (v) => (v >= 0 ? 'up ' : 'down ') + Math.abs(v).toFixed(0) + '%';
+vaText('va-jv-tok', () => vaRow('jevons_summary', () => true)?.tokens_x, (v) => 'about ' + v.toFixed(0) + '\u00d7');
+vaText('va-jv-h100', () => vaRow('jevons_summary', () => true)?.h100_pct, vaPct);
+vaText('va-jv-b200', () => vaRow('jevons_summary', () => true)?.b200_pct, vaPct);
+dash.draw('va-jevons', (el) => {
+  const st = va.status('token_weekly', 'gpu_prices');
+  if (st !== 'ok') return va.placeholder(el, st);
+  const w = dash.data('token_weekly').data.filter((r) => r.complete === 'yes' && r.week >= VA_JV_TOK0);
+  const base = +(w.find((r) => r.week === VA_JV_TOK0) || {}).tokens_t_per_day;
+  const g = dash.data('gpu_prices').data;
+  const idx = (s) => { const rs = g.filter((r) => r.series === s && r.month >= VA_JV_RENT0); const b0 = +(rs.find((r) => r.month === VA_JV_RENT0) || {}).usd_per_gpu_hr; return rs.map((r) => ({ x: va.month(r.month), y: +r.usd_per_gpu_hr / b0 * 100 })); };
+  const series = [
+    { label: 'OpenRouter tokens/day', color: dash.colors[0], points: w.map((r) => ({ x: va.day(r.week), y: +r.tokens_t_per_day / base * 100 })) },
+    { label: 'B200 list rent', color: dash.colors[1], points: idx('b200_list') },
+    { label: 'H100 list rent', color: dash.colors[2], points: idx('h100_list') },
+  ];
+  va.lineChart(el, series, { log: true, height: 280, window: 20, logTicks: [50, 100, 200, 400, 800, 1600],
+    aria: 'OpenRouter tokens per day and H100 and B200 list rent, indexed to April 2026 = 100, log scale',
+    yFmt: (v) => v + '%', tipFmt: (v) => Math.round(v) + '% of April' });
+  const svg = d3.select(el).select('svg');
+  const W = el.clientWidth, H = 280, m = { top: 10, bottom: 26, left: 46, right: 12 };
+  const all = series.flatMap((s) => s.points);
+  const y = d3.scaleLog().domain([d3.min(all, (p) => p.y) * 0.7, d3.max(all, (p) => p.y) * 1.4]).range([H - m.bottom, m.top]);
+  svg.append('line').attr('x1', m.left).attr('x2', W - m.right).attr('y1', y(100)).attr('y2', y(100)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '5 4').attr('stroke-width', 1.5).style('pointer-events', 'none');
+  svg.append('text').attr('class', 'va-lbl').attr('x', W - m.right).attr('y', y(100) + 14).attr('text-anchor', 'end').text('April level');
+});
+
 // ---------- tokens per TCO dollar ----------
 dash.draw('va-tco', (el) => {
   const st = va.status('frontier_models');
