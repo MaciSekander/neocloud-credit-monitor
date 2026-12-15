@@ -59,9 +59,10 @@ NOT_RATABLE = [
 ]
 
 # ---------------- operators: disclosed figures only ----------------
+# DQ4 = inference/platform revenue: scored only where disclosed (Nebius); others score 1.
 # DQ1 = IG share of backlog; '>=' marks a lower bound from named contracts, '<=' an upper bound.
 OPERATORS = {
-    'CoreWeave': {'UE1': 0.62, 'UE2': 0.06, 'DQ1': ('>=', 0.26), 'DQ2': 0.30, 'DQ3': 3, 'DQ4': 3, 'EX1': 1.7 / 4.6,
+    'CoreWeave': {'UE1': 0.62, 'UE2': 0.06, 'DQ1': ('>=', 0.26), 'DQ2': 0.30, 'DQ3': 3, 'DQ4': 1, 'EX1': 1.7 / 4.6,
                   'coverage': 2256 / 846, 'debt': 46.9, 'ebitda_ann': 2.256 * 4, 'due_24m': 2.43 + 10.97, 'liquidity': 9.84,
                   'marginal': 0.152,
                   'notes': 'IG share >= Meta ~$35B / $132.5B backlog; largest customer 30% of Q3 revenue (10-Q); 1.7 GW active / 4.6 GW contracted; $13.4B due rest-2026+2027 vs $9.84B liquidity; 2032 bonds 15.2% (Bloomberg)'},
@@ -73,10 +74,10 @@ OPERATORS = {
                   'coverage': 66 / 56, 'debt': 9.9, 'ebitda_ann': 0.066 * 4, 'due_24m': 0.723 + 1.059, 'liquidity': 3.52,
                   'marginal': 0.0999,
                   'notes': 'two-thirds of $20.3B backlog IG; Microsoft $9.7B of $20.3B; $1.78B principal due by FY28 vs $3.52B cash; non-IG GPU financing "priced in the single digits" (scored at the 9.99% ceiling)'},
-    'Lambda':    {'UE1': None, 'UE2': None, 'DQ1': ('<=', 0.30), 'DQ2': 0.70, 'DQ3': 1, 'DQ4': 3, 'EX1': 0.0,
+    'Lambda':    {'UE1': None, 'UE2': None, 'DQ1': ('<=', 0.30), 'DQ2': 0.70, 'DQ3': 1, 'DQ4': 1, 'EX1': 0.0,
                   'coverage': None, 'debt': None, 'ebitda_ann': None, 'due_24m': None, 'liquidity': None, 'marginal': None,
                   'notes': 'Private: margins, debt and interest undisclosed (score 1). Anthropic (BB+) ~70% of backlog with a termination right; missed lease deadline'},
-    'Nscale':    {'UE1': -0.35, 'UE2': -7.0, 'DQ1': ('=', 43.8 / 103.4), 'DQ2': 0.43, 'DQ3': 1, 'DQ4': 3, 'EX1': 50 / 461,
+    'Nscale':    {'UE1': -0.35, 'UE2': -7.0, 'DQ1': ('=', 43.8 / 103.4), 'DQ2': 0.43, 'DQ3': 1, 'DQ4': 1, 'EX1': 50 / 461,
                   'coverage': 0.0, 'debt': None, 'ebitda_ann': None, 'due_24m': None, 'liquidity': None, 'marginal': None,
                   'notes': 'Cost of revenue above revenue; Microsoft $43.8B of $103.4B; 50k of 461k contracted GPUs active; no financing for ~$30B Monarch'},
 }
