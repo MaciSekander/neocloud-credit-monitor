@@ -25,7 +25,7 @@ IREN,GPU cloud (public),DQ3,90% prepay,5,Disclosed,New 5-year contract with cust
 IREN,GPU cloud (public),DQ4,,1,Disclosed,AI cloud services and leases; no inference product disclosed,https://finviz.com/news/417608/iren-reports-q1-fy27-results
 IREN,GPU cloud (public),EX1,~25%,2,Disclosed,"Operating ARR $1B against a >$4B contracted ARR target, which slipped from year-end 2026 to Jan–Feb 2027",https://quartr.com/events/iren-limited-iren-q1-2027_F97UH0n4
 IREN,GPU cloud (public),FL1,Mostly GB300 (est.),4,Estimate,"Horizon 1 GB300 NVL72 for Microsoft; some H100s remain, recontracted at double prior pricing",https://finviz.com/news/417608/iren-reports-q1-fy27-results
-IREN,GPU cloud (public),CS1,Not yet sourced,3,Pending,Interest expense to be pulled from the 10-Q; neutral placeholder,
+IREN,GPU cloud (public),CS1,1.2x,1,Disclosed,Q1 FY27 adj. EBITDA $66M vs interest expense $56M (contractual $48M + debt cost amortization $8M); total finance expense $73M,https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000066/iren-20260930.htm
 Lambda,GPU cloud (private),UE1,Not disclosed,1,Not disclosed,Private; margins not published,
 Lambda,GPU cloud (private),UE2,Not disclosed,1,Not disclosed,Private; margins not published,
 Lambda,GPU cloud (private),DQ1,~25% (est.),2,Estimate,Backlog ~$50B of which $35B with Anthropic (unrated); Microsoft is IG,https://stocktwits.com/news-articles/markets/equity/nvidia-backed-cloud-computing-firm-lambda-looks-to-raise-4-b-in-final-round-ahead-of-ipo-report/cZDtgW7RBli
