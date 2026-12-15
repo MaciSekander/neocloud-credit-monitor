@@ -208,54 +208,60 @@
   </section>
 
   <section class="va-section" id="rating">
-    <h2>A rating built on compute: Compute Economics Rating by operator</h2>
-    <p data-read lang="en">Scoring unit economics, buyers, execution, fleet and resilience instead of the parent's balance sheet separates operators that credit ratings lump together. <b class="dash-skeleton" data-draw="va-top" data-source="cer_summary" data-field="company" data-row="0">—</b> leads at <b class="dash-skeleton" data-draw="va-top-grade" data-source="cer_summary" data-field="grade" data-row="0">—</b>.</p>
-    <div class="va-card" id="card-va-cer" data-embeddable>
-      <div class="va-chart" data-draw="va-cer" data-source="cer_summary" style="min-height: 220px">—</div>
-      <div class="va-legend" aria-hidden="true">
-        <span><i class="va-sw" data-color="0"></i>Unit economics (30%)</span>
-        <span><i class="va-sw" data-color="1"></i>Customer quality (30%)</span>
-        <span><i class="va-sw" data-color="2"></i>Execution (15%)</span>
-        <span><i class="va-sw" data-color="3"></i>Fleet (10%)</span>
-        <span><i class="va-sw" data-color="4"></i>Financial resilience (15%)</span>
-      </div>
-      <p class="va-note">Draft v1. Grade bands: CE-AA ≥ 4.25, CE-A ≥ 3.75, CE-BBB ≥ 3.25, CE-BB ≥ 2.75, CE-B ≥ 2.25, CE-CCC below. Undisclosed data scores 1.</p>
+    <h2>A rating built on compute: chips, loan and operator rated apart</h2>
+    <p data-read lang="en">Today a neocloud loan gets one grade that blends the buyer's promise, the GPUs and the operator. The Compute Economics Rating grades each separately, using only disclosed figures and published benchmarks. Where a number is not public it scores 1, or the rating shows the level it would have to reach.</p>
+    <div class="va-card" id="card-va-cer-ops" data-embeddable>
+      <h3 class="va-h3">The operator: can it fund its next dollar?</h3>
+    <div class="va-tablewrap">
+      <table class="va-table">
+        <thead><tr><th>Operator</th><th>CE grade</th><th class="va-num">Score (1–5)</th><th>Cost of next dollar</th><th>Interest cover</th><th>Debt ÷ annualized EBITDA</th><th>Due in 2 years ÷ liquidity</th><th>IG share of backlog</th><th>Largest customer</th></tr></thead>
+        <tbody data-draw="va-cer2-ops" data-source="cer2_ops"></tbody>
+      </table>
+    </div>
+      <p class="va-note">Weights: balance sheet 35%, unit economics 20%, customers 20%, cost of the next dollar 15%, execution 10%. Cost of next dollar: CoreWeave 2032 bond yield (Bloomberg, Dec 2026); Nebius GAAP rate on convertibles, which understates cost because conversion dilutes; IREN's non-IG GPU financing "priced in the single digits", scored at 9.99%. Nebius EBITDA excludes a $325M one-off. Fleet age is left out: no operator discloses its GPU mix.</p>
+    </div>
+    <div class="va-card" id="card-va-cer-fac" data-embeddable>
+      <h3 class="va-h3">The loan: with the buyer, and without it</h3>
+    <div class="va-tablewrap">
+      <table class="va-table">
+        <thead><tr><th>Facility</th><th>Buyer</th><th>Agency rating</th><th>Contract cash ÷ debt service</th><th>GPUs alone, worst year: flat / 24% / 35% / 46% decline</th><th>Token capture needed by final year, 35% / 46%</th><th>CE grade</th></tr></thead>
+        <tbody data-draw="va-cer2-fac" data-source="cer2_fac"></tbody>
+      </table>
+    </div>
+      <p class="va-note">Grade = the better of the buyer's rating (if contract cash clears the 1.15× covenant) and the GPUs alone, graded by the hardest decline they survive. Only these two facilities disclose contract value, debt and rate. CoreWeave's December DDTL, DDTL 5.0 and 5.5, Lambda's term loan and Nscale's two SPV loans do not, so they are not rated.</p>
+    </div>
+    <div class="va-card" id="card-va-cer-asset" data-embeddable>
+      <h3 class="va-h3">The asset: rent against cost and against token value</h3>
+    <div class="va-tablewrap">
+      <table class="va-table">
+        <thead><tr><th>Chip</th><th class="va-num">Market rent ($/GPU-hr)</th><th class="va-num">Fair rent at B300 cost per token</th><th>Scarcity premium</th><th>Rent ÷ full cost</th><th>Years until rent < full cost at 24% / 35% / 46% a year</th><th>Token capture to cover full cost</th></tr></thead>
+        <tbody data-draw="va-cer2-asset" data-source="cer2_asset"></tbody>
+      </table>
+    </div>
+      <p class="va-note">Rents: Silicon Data indices, Oct 24, 2026. Full cost and throughput: SemiAnalysis InferenceX. Fair rent prices each chip at the B300's cost per token on its best-use model. Token capture = share of benchmark token revenue (OpenRouter price × InferenceX throughput × 50% utilization) needed to pay full cost.</p>
     </div>
   </section>
 
   <details id="method">
     <summary>Method: how the Compute Economics Rating is built, and other caveats</summary>
-    <h3 class="va-h3">What the rating measures</h3>
-    <p class="va-mtext">Credit ratings ask whether a parent company can repay unsecured debt. The Compute Economics Rating asks a different question: how profitably does this operator sell compute, and how good are the buyers paying for it? Grades carry a CE prefix (CE-AA to CE-CCC) so they are never mistaken for credit ratings.</p>
-    <h3 class="va-h3">How a score is built</h3>
+    <h3 class="va-h3">Rule</h3>
+    <p class="va-mtext">Every input is a disclosed figure or a published benchmark. Nothing is estimated. A figure the operator does not disclose scores 1, as an agency would; a figure nobody can observe is reported as a break-even, the level it would have to reach. The model and its sourced inputs are in the <code>model/</code> folder of the repository.</p>
+    <h3 class="va-h3">Three layers</h3>
     <ol class="va-steps">
-      <li><b>Collect nine metrics in five pillars.</b> Unit economics, customer quality (know your buyer), execution, fleet and residual value, and financial resilience. Each metric comes from filings, earnings releases or financing disclosures.</li>
-      <li><b>Score each metric 1 to 5 against fixed thresholds.</b> The thresholds are in the table below, so the same number always earns the same score whoever is rated.</li>
-      <li><b>Treat missing data the way an agency would.</b> A metric the operator does not disclose scores 1, the lowest score, and our own estimates are labelled Estimate. Every public figure the rating uses has been pulled from filings; none is left as a placeholder.</li>
-      <li><b>Weight and add.</b> Score = sum of each metric's score × its weight. The weights add to 100%, with unit economics and customer quality carrying 30% each, because margin and buyer quality decide whether the cash arrives.</li>
-      <li><b>Map the score to a grade.</b> CE-AA at 4.25 or above, CE-A at 3.75, CE-BBB at 3.25, CE-BB at 2.75, CE-B at 2.25, and CE-CCC below that.</li>
-      <li><b>Show how much rests on disclosure.</b> Each grade is published with the share of its weight that comes from disclosed figures, so a reader can see how firm it is.</li>
+      <li><b>The asset.</b> Market rent against full ownership cost, against fair rent at the B300's cost per token, and against the token revenue a GPU-hour could earn. Break-evens: the rent decline the chip can absorb, and the token capture it needs.</li>
+      <li><b>The loan.</b> Contract cash flow after the operator's own cost ratio, over level debt service at the disclosed rate. Then the same loan with the buyer gone and the hours re-rented at today's B300 index, decaying at 24%, 35% and 46% a year.</li>
+      <li><b>The operator.</b> Unit economics (adjusted EBITDA margin, operating margin), customers (IG share, concentration, credit support, inference revenue), execution (live versus contracted power), the market cost of its next dollar, and the balance sheet (interest cover, leverage, near-term maturities against liquidity). Grade bands: CE-AA ≥ 4.25, CE-A ≥ 3.75, CE-BBB ≥ 3.25, CE-BB ≥ 2.75, CE-B ≥ 2.25, CE-CCC below.</li>
     </ol>
-    <h3 class="va-h3">Metrics, weights and thresholds</h3>
-    <div class="va-tablewrap">
-      <table class="va-table">
-        <thead><tr><th>Pillar</th><th>Metric</th><th class="va-num">Weight</th><th>Scores 5</th><th>Scores 3</th><th>Scores 1</th></tr></thead>
-        <tbody data-draw="va-method"></tbody>
-      </table>
-    </div>
-    <h3 class="va-h3">Why these pillars</h3>
+    <h3 class="va-h3">Judgments the rating still rests on</h3>
     <ul>
-      <li><b>Unit economics</b> uses operating margin after depreciation as well as EBITDA margin, so an operator cannot look profitable by depreciating GPUs slowly.</li>
-      <li><b>Customer quality</b> grades buyers in five tiers: hyperscalers, frontier labs, enterprises, AI startups and resellers, and on-demand or spot users. It rewards prepayments and inference or platform revenue, and penalises concentration and contracts the buyer can terminate.</li>
-      <li><b>Execution</b> compares power that is live with power that is contracted, because a backlog that can't be delivered isn't revenue.</li>
-      <li><b>Fleet and residual value</b> rewards current-generation chips, whose cost per token keeps them rentable as prices normalise.</li>
-      <li><b>Financial resilience</b> is EBITDA over interest: how much room the operator has before debt service bites.</li>
+      <li>The weights and grade cut-offs.</li>
+      <li>The 50% utilization behind benchmark token revenue.</li>
+      <li>Re-renting at today's B300 index when a buyer leaves.</li>
+      <li>IREN's undisclosed loan tenor, set equal to its five-year Microsoft contract.</li>
+      <li>Lower or upper bounds where only part of a figure is public (CoreWeave IG share ≥ 26%, Nebius ≥ 76%, Lambda ≤ 30%).</li>
     </ul>
-    <h3 class="va-h3">Share of each grade resting on disclosed data</h3>
-    <ul data-draw="va-basis"></ul>
     <h3 class="va-h3">Other caveats</h3>
     <ul>
-      <li>Token revenue per GPU-hour = OpenRouter listed price (8 input : 1 output) × InferenceX total tokens per second per GPU × 3,600 × 50% utilization.</li>
       <li>Throughput and ownership cost: SemiAnalysis InferenceX frontier runs. Disaggregated runs count prefill and decode GPUs together.</li>
       <li>Rent decline rates: 24% a year is Silicon Data's B200 expectation, 35% the H100's 2023–25 path, 46% what used-H100 sale prices imply.</li>
       <li>Stress test: annual, per GPU, mid-year rent, no reserves, taxes or cash sweep. Capex, interest, utilization and running cost are illustrative.</li>

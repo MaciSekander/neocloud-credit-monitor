@@ -616,3 +616,19 @@ dash.draw('va-cer', (el) => {
     svg.append('text').attr('class', 'va-lbl').attr('x', x(5) + 8).attr('y', y(r.company) + y.bandwidth() / 2).attr('dy', '0.35em').style('fill', 'var(--color-fg)').text(`${r.score.toFixed(2)} · ${r.grade}`);
   }
 });
+
+// ---------- Compute Economics Rating v2 tables ----------
+function vaPlainTable(id, src, cols, num = []) {
+  dash.draw(id, (el) => {
+    const d = dash.data(src);
+    el.replaceChildren();
+    if (d.status !== 'ok') { const td = el.insertRow().insertCell(); td.colSpan = cols.length; td.textContent = d.status === 'error' ? 'Could not load.' : '—'; return; }
+    for (const r of d.data) {
+      const tr = el.insertRow();
+      cols.forEach((c, i) => { const td = tr.insertCell(); if (num.includes(i)) td.className = 'va-num'; td.textContent = (r[c] || '–').replace(/(\d)x\b/g, '$1×'); if (i === 0) td.style.fontWeight = '600'; });
+    }
+  });
+}
+vaPlainTable('va-cer2-ops', 'cer2_ops', ['operator', 'ce_grade', 'score', 'next_dollar_cost', 'interest_cover', 'debt_to_ebitda', 'due_2yr_to_liquidity', 'ig_share', 'largest_customer'], [2]);
+vaPlainTable('va-cer2-fac', 'cer2_fac', ['facility', 'buyer', 'agency_rating', 'contract_dscr', 'asset_alone_flat_24_35_46', 'token_capture_35_46', 'ce_grade']);
+vaPlainTable('va-cer2-asset', 'cer2_asset', ['chip', 'market_rent', 'fair_rent', 'scarcity_premium', 'rent_to_full_cost', 'years_below_cost_24_35_46', 'token_capture_to_cover_cost'], [1, 2]);

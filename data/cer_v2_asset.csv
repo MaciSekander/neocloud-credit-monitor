@@ -1,0 +1,6 @@
+chip,market_rent,fair_rent,scarcity_premium,rent_to_full_cost,years_below_cost_24_35_46,token_capture_to_cover_cost
+H100,2.88,1.20,2.4x,no public cost figure,,
+H200,3.48,2.90,1.2x,2.9x,3.9 / 2.4 / 1.7,23%
+B200,6.45,3.57,1.8x,3.7x,4.9 / 3.1 / 2.2,4.2%
+B300,7.53,7.53,1.0x,3.3x,4.5 / 2.8 / 2.0,
+GB300,4.55 (5-yr contract),,,2.0x,,1.8%
